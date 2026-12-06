@@ -1,5 +1,6 @@
 import matplotlib.pyplot as plt
 import seaborn as sns
+import joblib
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from xgboost import XGBClassifier
@@ -320,6 +321,8 @@ xgb_model = XGBClassifier(
 )
 
 xgb_model.fit(X_train, y_train)
+joblib.dump(xgb_model, "models/xgboost_model.pkl")
+print("XGBoost model saved successfully!")
 
 # Predictions
 xgb_predictions = xgb_model.predict(X_test)
